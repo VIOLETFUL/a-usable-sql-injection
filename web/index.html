@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>SQLI//SCANNER — SQL 注入检测控制台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030a06'/%3E%3Cpath d='M8 10l5 6-5 6M17 22h7' stroke='%2339ff9e' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <h1 data-text="SQLI//SCANNER">SQLI<span class="slash">//</span>SCANNER</h1>
+        <p class="tagline">SQL INJECTION DETECTION CONSOLE</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-chip" id="statusChip" data-state="idle">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">IDLE</span>
+      </div>
+      <span class="version">v2.0 // LOCAL</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel control-panel" aria-labelledby="cfgTitle">
+      <div class="panel-head">
+        <h2 id="cfgTitle"><span class="prompt">&gt;_</span> 扫描配置</h2>
+        <button type="button" class="mini-btn" id="resetBtn">重置默认</button>
+      </div>
+
+      <form id="scanForm" class="panel-body" novalidate>
+        <label class="field">
+          <span class="field-label">目标 URL <em>Target</em></span>
+          <input id="urlInput" type="text" spellcheck="false" autocomplete="off" required
+                 placeholder="http://127.0.0.1/vulnerabilities/sqli/?id=1">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Cookie <em>登录会话</em></span>
+          <textarea id="cookieInput" rows="2" spellcheck="false" autocomplete="off"
+                    placeholder="PHPSESSID=...; security=low"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">注入参数</span>
+            <input id="paramInput" type="text" spellcheck="false" autocomplete="off" value="id">
+          </label>
+          <label class="field">
+            <span class="field-label">请求方法</span>
+            <select id="methodInput">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="tech-fieldset">
+          <legend>检测技术</legend>
+          <div class="tech-list" id="techList"></div>
+        </fieldset>
+
+        <details class="advanced">
+          <summary>高级参数</summary>
+          <div class="field-row three">
+            <label class="field">
+              <span class="field-label">SLEEP (秒)</span>
+              <input id="sleepInput" type="number" min="1" max="60" value="3">
+            </label>
+            <label class="field">
+              <span class="field-label">超时 (秒)</span>
+              <input id="timeoutInput" type="number" min="2" max="300" value="10">
+            </label>
+            <label class="field">
+              <span class="field-label">间隔 (秒)</span>
+              <input id="delayInput" type="number" min="0" max="10" step="0.1" value="0.2">
+            </label>
+          </div>
+          <label class="switch">
+            <input id="extractInput" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>提取数据库结构 / 用户数据</span>
+          </label>
+        </details>
+
+        <button type="submit" class="run-btn" id="runBtn">
+          <span class="run-glyph" aria-hidden="true">▶</span>
+          <span class="run-text">开始扫描</span>
+        </button>
+        <p class="form-hint">仅限已获授权的目标 · Ctrl + Enter 快速提交</p>
+      </form>
+    </section>
+
+    <section class="panel terminal-panel" aria-labelledby="logTitle">
+      <div class="panel-head">
+        <h2 id="logTitle"><span class="prompt">&gt;_</span> 实时日志</h2>
+        <button type="button" class="mini-btn" id="clearBtn">CLEAR</button>
+      </div>
+      <div class="terminal" id="terminal" role="log" aria-live="polite">
+        <div class="term-line system">[system] scanner ready. 等待指令…</div>
+      </div>
+    </section>
+  </main>
+
+  <section class="results" id="results" hidden aria-live="polite"></section>
+
+  <footer>SQL INJECTION DETECTION CONSOLE · 仅用于授权测试</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
